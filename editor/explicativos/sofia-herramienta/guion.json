@@ -1,0 +1,36 @@
+{
+  "titulo": "Tu agencia con IA",
+  "diseno": "sofia",
+  "escenas": "sofia",
+  "marca": "",
+  "usuario": "",
+  "voz_propia": "../audios/sofia-herramienta.mp3",
+  "voz_natural": true,
+  "inicio": 0.2,
+  "cola": 3.2,
+  "lufs": -14,
+  "musica": true,
+  "musica_vol": 0.16,
+  "frases": [
+    { "texto": "Sofi, esta es tu *agencia* entera dentro de una sola *herramienta*." },
+    { "texto": "Le dices un *nicho* o un *competidor*, y ella *investiga* en *X*, *Instagram*, *TikTok* y donde viva tu público." },
+    { "texto": "Encuentra los videos que rinden *diez veces* más que el promedio: los que de verdad *funcionaron*." },
+    { "texto": "Y te explica *por qué*: el *gancho*, la *estructura*, la *emoción* y la *llamada* a la acción." },
+    { "texto": "Con eso te da *ideas* y escribe los *guiones* en el *tono* de cada cliente." },
+    { "texto": "Grabas, y ella *edita*: *cortes*, *subtítulos*, *zooms* y *sonidos*, con el *estilo* que elijas." },
+    { "texto": "Ya sabe de *cripto* y *finanzas*, y de *dermatología* y *estética*." },
+    { "texto": "Y cada vez que la usas, *aprende*: tus correcciones y tus referencias la hacen *mejor*." },
+    { "texto": "Tú pones la *estrategia*. Ella, el *trabajo* pesado." }
+  ],
+  "grupos": [
+    { "ids": [0], "escena": { "tipo": "intro" } },
+    { "ids": [1], "escena": { "tipo": "radar" } },
+    { "ids": [2], "escena": { "tipo": "outliers" } },
+    { "ids": [3], "escena": { "tipo": "diseccion" } },
+    { "ids": [4], "escena": { "tipo": "guiones" } },
+    { "ids": [5], "escena": { "tipo": "edicion" } },
+    { "ids": [6], "escena": { "tipo": "nichos" } },
+    { "ids": [7], "escena": { "tipo": "aprende" } },
+    { "ids": [8], "escena": { "tipo": "cierre" } }
+  ]
+}

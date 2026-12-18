@@ -14,3 +14,5 @@ editor/explicativos/audios/
 *.mp3
 .env
 .env.*
+editor/explicativos/*/*.png
+editor/explicativos/remotion/public/*.mp4

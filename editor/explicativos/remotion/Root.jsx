@@ -25,6 +25,7 @@ import { Linkedin } from './Linkedin.jsx'
 import { Linkedin2 } from './Linkedin2.jsx'
 import { Fundadores } from './Fundadores.jsx'
 import { Alerta } from './Alerta.jsx'
+import { Sofia } from './Sofia.jsx'
 import { Suave } from './Suave.jsx'
 import { Regalos } from './Regalos.jsx'
 import { Hawas } from './Hawas.jsx'
@@ -281,6 +282,16 @@ export const Root = () => (
     fps={30}
     durationInFrames={30}
     defaultProps={{ frases: [], grupos: [], fps: 30, frames: 30, marca: '', usuario: null, transiciones: [], ancho: 1080, alto: 1920 }}
+    calculateMetadata={({ props }) => ({ width: props.ancho, height: props.alto, fps: props.fps, durationInFrames: props.frames })}
+  />
+  <Composition
+    id="Sofia"
+    component={Sofia}
+    width={1080}
+    height={1920}
+    fps={30}
+    durationInFrames={30}
+    defaultProps={{ frases: [], grupos: [], fps: 30, frames: 30, marca: "", usuario: null, transiciones: [], ancho: 1080, alto: 1920 }}
     calculateMetadata={({ props }) => ({ width: props.ancho, height: props.alto, fps: props.fps, durationInFrames: props.frames })}
   />
   <Composition
