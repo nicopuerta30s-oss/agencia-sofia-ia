@@ -16,4 +16,4 @@ mkdir -p models
 [ -f models/ggml-small.bin ] || curl -L -o models/ggml-small.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
 [ -x tts-venv/bin/edge-tts ] || { python3.12 -m venv tts-venv && tts-venv/bin/pip install -q edge-tts; }
 cd ..
-echo "✓ Listo. Abre la carpeta con: claude"
+./bienvenida.sh

@@ -1,10 +1,12 @@
 # Agencia de Sofia — herramienta de IA
 
+> Hecha a la medida de Sofia por **Niova**, la agencia de IA de Nicolás.
+
 Investiga la competencia, explica por qué funciona su contenido, genera ideas y guiones, y edita videos. Todo conversando con Claude.
 
 ## Instalar (una sola vez)
 1. Abre la app **Terminal**.
-2. `git clone <link-del-repo> ~/agencia && cd ~/agencia`
+2. `git clone https://github.com/nicopuerta30s-oss/agencia-sofia-ia.git ~/agencia && cd ~/agencia`
 3. `./instalar.sh`
 4. `claude` (inicia sesión con tu cuenta de Claude la primera vez).
 

@@ -16,3 +16,4 @@ editor/explicativos/audios/
 .env.*
 editor/explicativos/*/*.png
 editor/explicativos/remotion/public/*.mp4
+.bienvenida
