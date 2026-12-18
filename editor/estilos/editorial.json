@@ -1,0 +1,48 @@
+{
+  "modo": "editorial",
+  "nombre": "Editorial",
+  "descripcion": "Elegante y con aire: letra Inter, títulos en serif Playfair que se descubren con un barrido, subtítulos que suben desde un corte.",
+  "receta": {
+    "subtitulos": {
+      "activos": true,
+      "palabras_por_bloque": 4,
+      "estilo": {
+        "peso": "medium",
+        "minusculas": false,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "tamano": 0.058,
+        "posicion_y": 0.7,
+        "tamano_titulo": 0.11,
+        "posicion_titulo": 0.3,
+        "sombra": 190,
+        "fuente": "inter",
+        "fuente_titulo": "playfair",
+        "animacion": "mascara",
+        "animacion_titulo": "barrido"
+      }
+    },
+    "efectos": {
+      "zooms": true,
+      "sonidos": true,
+      "transiciones": false,
+      "titulos": true,
+      "graficos": true,
+      "cortes": true,
+      "musica": false
+    }
+  },
+  "ritmo": {
+    "zooms": "pocos",
+    "fuerza_zoom": 1.07,
+    "sonidos": "pocos",
+    "transiciones": "ninguna"
+  },
+  "guia": "Editorial, sereno y sofisticado. Mucho aire entre elementos, zooms lentos y escasos, sonidos muy suaves (swipe, shimmer). Títulos cortos y elegantes; gráficos limpios, solo si aportan.",
+  "fuente": "incluido",
+  "id": "editorial",
+  "creado": "2026-10-28T14:35:32.506Z"
+}

@@ -1,0 +1,48 @@
+{
+  "modo": "didactico",
+  "nombre": "Didáctico",
+  "descripcion": "Para explicar: Poppins con la palabra activa resaltada, listas y palabras clave en pantalla para que se entienda y se recuerde.",
+  "receta": {
+    "subtitulos": {
+      "activos": true,
+      "palabras_por_bloque": 3,
+      "estilo": {
+        "peso": "bold",
+        "minusculas": true,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "tamano": 0.066,
+        "posicion_y": 0.64,
+        "tamano_titulo": 0.12,
+        "posicion_titulo": 0.28,
+        "sombra": 210,
+        "fuente": "poppins",
+        "fuente_titulo": "poppins",
+        "animacion": "resaltado",
+        "animacion_titulo": "escala"
+      }
+    },
+    "efectos": {
+      "zooms": true,
+      "sonidos": true,
+      "transiciones": true,
+      "titulos": true,
+      "graficos": true,
+      "cortes": true,
+      "musica": false
+    }
+  },
+  "ritmo": {
+    "zooms": "medios",
+    "fuerza_zoom": 1.1,
+    "sonidos": "medios",
+    "transiciones": "pocas"
+  },
+  "guia": "Claro y didáctico. Refuerza cada idea con una palabra clave, una lista o una cifra en pantalla; zooms en cada concepto importante; sonidos pop/swipe discretos. Que se entienda de un vistazo.",
+  "fuente": "incluido",
+  "id": "didactico",
+  "creado": "2026-10-28T14:35:32.508Z"
+}

@@ -1,0 +1,21 @@
+# Agencia de Sofia — herramienta de IA
+
+Investiga la competencia, explica por qué funciona su contenido, genera ideas y guiones, y edita videos. Todo conversando con Claude.
+
+## Instalar (una sola vez)
+1. Abre la app **Terminal**.
+2. `git clone <link-del-repo> ~/agencia && cd ~/agencia`
+3. `./instalar.sh`
+4. `claude` (inicia sesión con tu cuenta de Claude la primera vez).
+
+## Usar
+Abre Terminal → `cd ~/agencia && claude` y pide en español:
+
+- "Investiga la competencia de mi cliente X en TikTok y X"
+- "Analiza por qué funcionó este video: <link>"
+- "Dame 10 ideas y 3 guiones para la dermatóloga"
+- "Edita este video con estilo dinámico: <archivo>"
+- "Aprende esto: no me gustan los guiones con emojis"
+- "Tengo un cliente nuevo"
+
+Los videos terminados quedan en `entregas/`. Todo lo que la herramienta aprende queda en `conocimiento/`.

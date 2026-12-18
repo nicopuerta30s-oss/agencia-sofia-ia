@@ -1,0 +1,113 @@
+{
+ "taps": [
+  {
+   "t": 6.92,
+   "x": 216,
+   "y": 723,
+   "k": "popup",
+   "real": true
+  },
+  {
+   "t": 7.5,
+   "x": 338,
+   "y": 713,
+   "k": "cookies",
+   "real": true
+  },
+  {
+   "t": 9.94,
+   "x": 24,
+   "y": 40,
+   "k": "menu",
+   "real": true
+  },
+  {
+   "t": 10.56,
+   "x": 272,
+   "y": 646,
+   "k": "ofertas",
+   "real": true
+  },
+  {
+   "t": 14.01,
+   "x": 24,
+   "y": 53,
+   "k": "menu2",
+   "real": true
+  },
+  {
+   "t": 14.73,
+   "x": 272,
+   "y": 286,
+   "k": "mujer",
+   "real": false
+  },
+  {
+   "t": 15.14,
+   "x": 272,
+   "y": 241,
+   "k": "hombre",
+   "real": false
+  },
+  {
+   "t": 15.62,
+   "x": 272,
+   "y": 376,
+   "k": "arabes",
+   "real": false
+  },
+  {
+   "t": 16.22,
+   "x": 272,
+   "y": 376,
+   "k": "arabes-real",
+   "real": true
+  },
+  {
+   "t": 18.69,
+   "x": 114,
+   "y": 337,
+   "k": "producto",
+   "real": true
+  },
+  {
+   "t": 20.33,
+   "x": 363,
+   "y": 738,
+   "k": "agregar",
+   "real": true
+  },
+  {
+   "t": 21.3,
+   "x": 217,
+   "y": 679,
+   "k": "finalizar",
+   "real": true
+  },
+  {
+   "t": 31.3,
+   "x": 74,
+   "y": 40,
+   "k": "logo",
+   "real": true
+  },
+  {
+   "t": 38.4,
+   "x": 130,
+   "y": 288,
+   "k": "cta",
+   "real": true
+  }
+ ],
+ "marcas": {
+  "inicio": 0.08,
+  "ofertas": 10.56,
+  "arabes": 16.22,
+  "producto": 18.69,
+  "carrito": 20.34,
+  "checkout": 21.31,
+  "pago": 24.01,
+  "inicio2": 31.31,
+  "cta": 38.41
+ }
+}

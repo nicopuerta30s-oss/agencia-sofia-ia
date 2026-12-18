@@ -1,0 +1,65 @@
+{
+  "nombre": "plantilla-marca-personal",
+  "formato": {
+    "modo": "original",
+    "max_lado": 3840
+  },
+  "calidad": {
+    "crf": 16,
+    "max_mb": 48,
+    "enviar_como": "documento"
+  },
+  "color": {
+    "contraste": 1,
+    "saturacion": 1,
+    "brillo": 0,
+    "calidez": 0
+  },
+  "audio": {
+    "normalizar": true,
+    "volumen_sfx": 1.0,
+    "lufs": -14
+  },
+  "subtitulos": {
+    "activos": true,
+    "palabras_por_bloque": 3,
+    "estilo": {
+      "peso": "regular",
+      "minusculas": true,
+      "color": [
+        255,
+        255,
+        255
+      ],
+      "tamano": 0.068,
+      "tamano_titulo": 0.12,
+      "posicion_y": 0.68,
+      "posicion_titulo": 0.3,
+      "sombra": 200
+    }
+  },
+  "efectos": {
+    "zooms": true,
+    "sonidos": true,
+    "transiciones": true,
+    "titulos": true,
+    "graficos": true,
+    "cortes": true,
+    "musica": false
+  },
+  "logo": {
+    "archivo": null,
+    "posicion": "arriba-derecha",
+    "ancho": 180,
+    "margen": 40
+  },
+  "cortes": {
+    "umbral_pausa": 0.5,
+    "repetidos": true
+  },
+  "musica": {
+    "archivo": null,
+    "volumen": 0.16
+  },
+  "aprobacion": true
+}

@@ -1,0 +1,46 @@
+{
+  "nombre": "Presets Antes/Después",
+  "descripcion": "Tutorial vertical sobre fondo azul oscuro con cuadrícula: comparación Antes/Después con tarjetas redondeadas y una galería de presets de texto abajo, con subtítulos animados y estilizados sobre el video.",
+  "receta": {
+    "subtitulos": {
+      "activos": true,
+      "palabras_por_bloque": 2,
+      "estilo": {
+        "peso": "bold",
+        "minusculas": false,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "tamano": 0.07,
+        "posicion_y": 0.5,
+        "tamano_titulo": 0.1,
+        "posicion_titulo": 0.42,
+        "sombra": 120
+      }
+    },
+    "efectos": {
+      "zooms": false,
+      "sonidos": false,
+      "transiciones": true,
+      "titulos": true
+    }
+  },
+  "ritmo": {
+    "zooms": "ninguno",
+    "fuerza_zoom": 1.05,
+    "sonidos": "ninguno",
+    "transiciones": "pocas"
+  },
+  "guia": "Usa un fondo azul marino con cuadrícula sutil y coloca el video en una tarjeta de esquinas redondeadas, con el rótulo serif cursivo \"Antes\" y \"Después\" en blanco sobre cada tarjeta.\nMuestra los subtítulos en bloques de 1 a 3 palabras, centrados sobre el torso del hablante, en sans bold blanca. Resalta la palabra clave con otro estilo: caja de color con texto, neón amarillo, serif cursiva o degradado.\nAnima la entrada de cada palabra con desenfoque y aparición rápida, sin rebotes exagerados.\nAlterna la tarjeta Después con capturas de pantalla del software que se explica, y mantén abajo la galería de presets como elemento fijo.\nNo uses zooms, cortes rápidos ni sonidos. Mantén un ritmo continuo, didáctico y limpio, con un único plano del hablante.",
+  "medidas": {
+    "duracion_analizada_s": 20,
+    "formato": "540x960",
+    "cortes_por_minuto": 0,
+    "cortes": 0
+  },
+  "fuente": "https://www.instagram.com/p/Ddj3e8ZAozv/?psln=ODFhcmE3ZmQydGEy",
+  "id": "presets-antes-despues",
+  "creado": "2026-10-26T19:37:47.349Z"
+}

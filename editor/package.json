@@ -1,0 +1,28 @@
+{
+  "name": "sofia-editor",
+  "version": "1.0.0",
+  "description": "Motor de edición de video con IA (videos hablados + explicativos animados)",
+  "main": "index.js",
+  "scripts": {
+    "editar": "node src/probar.js",
+    "entrenar": "node src/entrenar.js",
+    "estudio": "node src/estudio.js",
+    "video": "node explicativos/generar.js",
+    "dialogo": "node explicativos/generar-dialogo.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@react-three/fiber": "8.17.10",
+    "@remotion/bundler": "4.0.537",
+    "@remotion/cli": "4.0.537",
+    "@remotion/renderer": "4.0.537",
+    "@remotion/three": "4.0.537",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.537",
+    "three": "0.169.0"
+  }
+}

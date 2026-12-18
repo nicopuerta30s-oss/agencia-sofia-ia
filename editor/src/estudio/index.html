@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio de edición</title>
+<style>
+:root{--bg:#f6f6f4;--panel:#fff;--tx:#161616;--tx2:#6b6b6b;--line:#e4e4e0;--ac:#161616;--ac-tx:#fff;--ok:#1a7f4b;--mal:#b3261e;--zoom:#4c6ef5;--sfx:#adb5bd;--trans:#f59f00;--tit:#12b886;--gra:#be4bdb;--img:#e8590c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-t=l]){--bg:#0f0f10;--panel:#19191b;--tx:#f2f2f0;--tx2:#9a9a96;--line:#2a2a2d;--ac:#f2f2f0;--ac-tx:#111;--ok:#4cc38a;--mal:#ff6b61;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 80px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
+h2{font-size:15px;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--tx2);font-size:13px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+nav button{background:none;border:0;padding:10px 14px;font:inherit;color:var(--tx2);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav button.on{color:var(--tx);border-color:var(--tx);font-weight:600}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button.b,a.b{background:var(--ac);color:var(--ac-tx);border:0;border-radius:10px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block}
+button.b.s,a.b.s{background:transparent;color:var(--tx);border:1px solid var(--line)}
+button.b:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=url],textarea,select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;min-width:0}
+input[type=text],input[type=url],textarea{flex:1 1 220px}
+textarea{resize:vertical;min-height:44px}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:34px 18px;text-align:center;color:var(--tx2);transition:.15s;cursor:pointer}
+.drop.sobre{border-color:var(--tx);color:var(--tx);background:var(--bg)}
+.drop strong{color:var(--tx);display:block;font-size:16px;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.est{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;background:var(--panel)}
+.est.on{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
+.est b{display:block;margin-bottom:2px}
+.est small{color:var(--tx2);display:block;white-space:pre-line}
+.pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--tx2);margin-left:6px}
+.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin:12px 0 8px}
+.prog i{display:block;height:100%;width:35%;background:var(--tx);animation:m 1.3s ease-in-out infinite}
+@keyframes m{0%{margin-left:-35%}100%{margin-left:100%}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.vc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}
+.vc b{display:block}
+.vc .st{color:var(--tx2);font-size:12px;min-height:34px;margin:2px 0 8px}
+.vc video{max-height:420px;margin-bottom:8px}
+.vc .ph{aspect-ratio:9/14;border-radius:10px;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--tx2);font-size:12px;text-align:center;padding:10px;margin-bottom:8px}
+.log{color:var(--tx2);font-size:13px;white-space:pre-line}
+.entendido{display:grid;gap:6px}
+.entendido p{margin:0}
+.entendido span{color:var(--tx2)}
+.tl{position:relative;margin:6px 0 4px}
+.pista{position:relative;height:24px;border-radius:6px;background:var(--bg);margin-bottom:5px;overflow:hidden}
+.pista label{position:absolute;left:8px;top:3px;font-size:10px;color:var(--tx2);z-index:1;text-transform:uppercase;letter-spacing:.06em;pointer-events:none}
+.blq{position:absolute;top:3px;height:18px;border-radius:4px;min-width:5px;opacity:.9}
+.blq:hover{opacity:1;outline:2px solid var(--tx)}
+.eje{display:flex;justify-content:space-between;font-size:11px;color:var(--tx2)}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:middle}
+td.t{color:var(--tx2);white-space:nowrap;width:56px;font-variant-numeric:tabular-nums}
+td.x{width:34px;text-align:right}
+td img{height:34px;border-radius:5px;vertical-align:middle;margin-right:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:8px}
+.x button{background:none;border:0;color:var(--tx2);cursor:pointer;font-size:16px}
+.x button:hover{color:var(--mal)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;user-select:none}
+.chip.on{background:var(--tx);color:var(--ac-tx);border-color:var(--tx)}
+video{width:100%;max-height:70vh;border-radius:12px;background:#000}
+.lista div{padding:8px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.lista div:first-child{border-top:0}
+.err{color:var(--mal)}
+.ok{color:var(--ok)}
+.hist{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.hist button{background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font:inherit;color:var(--tx);cursor:pointer}
+.hist button.on{border-color:var(--tx);font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:600px){.wrap{padding:16px 16px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Estudio de edición</h1>
+    <span class="sub" id="estado-cola">Listo</span>
+  </header>
+  <nav id="nav">
+    <button data-v="editar" class="on">Editar</button>
+    <button data-v="estilos">Estilos</button>
+    <button data-v="biblioteca">Biblioteca</button>
+    <button data-v="resultados">Resultados</button>
+  </nav>
+
+  <section id="v-editar">
+    <div id="nuevo">
+      <div class="card">
+        <div class="drop" id="drop">
+          <strong>Arrastra tu video aquí</strong>
+          Cualquier tamaño, en calidad original (HDR y 4K incluidos) · o haz clic para elegirlo
+          <input type="file" id="archivo" accept="video/*,.mov,.mp4,.m4v" hidden>
+        </div>
+        <div class="fila" style="margin-top:12px">
+          <input type="url" id="enlace" placeholder="…o pega un link (Google Drive, Dropbox, YouTube)">
+          <button class="b s" id="b-enlace">Editar link</button>
+        </div>
+        <div class="fila" style="margin-top:12px">
+          <span class="sub">Estilo:</span>
+          <select id="sel-estilo"></select>
+          <span class="sub" id="nota-estilo">Con «Comparar» el editor prepara tu video con cada estilo y los ves lado a lado para elegir.</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="hist" class="hist"></div>
+
+    <div id="trabajo" hidden>
+      <div class="card" id="c-comparar" hidden>
+        <h2>Tu video con cada estilo <span class="sub" id="comp-sub"></span></h2>
+        <div class="vgrid" id="vgrid"></div>
+      </div>
+      <div class="card" id="c-prog">
+        <h2 id="t-titulo">Preparando…</h2>
+        <div class="prog" id="barra"><i></i></div>
+        <div class="log" id="log"></div>
+      </div>
+
+      <div id="c-plan" hidden>
+        <div class="card" id="c-entendido">
+          <h2>Lo que entendí del video</h2>
+          <div class="entendido" id="entendido"></div>
+        </div>
+        <div class="card">
+          <h2>Línea de tiempo <span class="sub" id="meta"></span></h2>
+          <div class="tl" id="tl"></div>
+          <div class="eje"><span>0:00</span><span id="fin"></span></div>
+        </div>
+        <div class="card">
+          <h2>Efectos</h2>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="card">
+          <h2>Elementos <span class="sub">(quita los que no te gusten con ✕)</span></h2>
+          <table id="elementos"></table>
+        </div>
+        <div class="card">
+          <h2>Pídeme cambios</h2>
+          <div class="fila">
+            <textarea id="pedido" placeholder="Ej.: «sube los subtítulos», «quita el zoom del 0:12», «pon los títulos detrás de mí», «no cortes tanto», «sin música»"></textarea>
+            <button class="b s" id="b-ajustar">Aplicar</button>
+          </div>
+          <div class="log" id="resp" style="margin-top:8px"></div>
+        </div>
+        <div class="fila">
+          <button class="b" id="b-aprobar">Aprobar y renderizar en calidad completa</button>
+          <button class="b s" id="b-volver" hidden>← Volver a comparar estilos</button>
+          <button class="b s" id="b-rehacer">Rehacer con el estilo elegido arriba</button>
+          <button class="b s" id="b-cancelar">Descartar</button>
+        </div>
+      </div>
+
+      <div id="c-final" hidden>
+        <div class="card">
+          <h2>Tu video está listo</h2>
+          <video id="reproductor" controls playsinline></video>
+          <div class="fila" style="margin-top:12px">
+            <a class="b" id="descargar">Descargar (calidad completa)</a>
+            <span class="sub" id="peso"></span>
+          </div>
+          <div class="log" id="rev" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="v-estilos" hidden>
+    <div class="card">
+      <h2>Aprender un estilo de una referencia</h2>
+      <p class="sub" style="margin-top:0">Pega el link de un video (Instagram, YouTube…) y el editor estudia sus cortes, subtítulos, ritmo y efectos para editar parecido. Si Instagram bloquea el link, graba la pantalla y súbela como archivo de video en Editar.</p>
+      <div class="fila">
+        <input type="url" id="ref-url" placeholder="https://…">
+        <input type="text" id="ref-nombre" placeholder="Nombre del estilo (opcional)" style="max-width:240px">
+        <button class="b" id="b-ref">Aprender</button>
+      </div>
+      <div class="log" id="ref-log" style="margin-top:8px"></div>
+    </div>
+    <div class="card">
+      <h2>Tus estilos</h2>
+      <p class="sub" style="margin-top:0">Un estilo es una guía de gusto (intensidad, tipografía, ritmo). El detalle de cada edición lo decide el editor mirando tu video. La calidad y el color nunca cambian.</p>
+      <div class="grid" id="estilos"></div>
+    </div>
+  </section>
+
+  <section id="v-biblioteca" hidden>
+    <div class="card">
+      <h2>Fotos de stock (Pexels)</h2>
+      <p class="sub" style="margin-top:0" id="pexels-estado"></p>
+      <div class="fila">
+        <input type="text" id="pexels" placeholder="Pega aquí tu llave de Pexels (gratis en pexels.com/api)" autocomplete="off">
+        <button class="b s" id="b-pexels">Guardar llave</button>
+      </div>
+      <div class="log" id="pexels-msg" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <h2>Música <span class="sub" id="n-musica"></span></h2>
+      <p class="sub" style="margin-top:0">Sube pistas libres de derechos. Se usan en los estilos con música y bajan solas cuando hablas.</p>
+      <div class="fila"><input type="file" id="f-musica" accept="audio/*" multiple></div>
+      <div class="lista" id="l-musica" style="margin-top:10px"></div>
+    </div>
+    <div class="card">
+      <h2>Fotos propias <span class="sub" id="n-imagenes"></span></h2>
+      <p class="sub" style="margin-top:0">Tu logo, tu local, tus productos. Descríbelas para que el editor sepa cuándo usarlas.</p>
+      <div class="fila">
+        <input type="file" id="f-imagen" accept="image/*">
+        <input type="text" id="d-imagen" placeholder="Qué es (ej. «mi logo», «foto del local»)">
+        <button class="b s" id="b-imagen">Subir foto</button>
+      </div>
+      <div class="lista" id="l-imagenes" style="margin-top:10px"></div>
+    </div>
+  </section>
+
+  <section id="v-resultados" hidden>
+    <div class="card"><h2>Videos terminados</h2><div class="lista" id="l-resultados"></div></div>
+  </section>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s)
+const COL = { zooms: 'var(--zoom)', sfx: 'var(--sfx)', transiciones: 'var(--trans)', titulos: 'var(--tit)', graficos: 'var(--gra)', imagenes: 'var(--img)' }
+const NOM = { zooms: 'Zooms', sfx: 'Sonidos', transiciones: 'Transiciones', titulos: 'Títulos', graficos: 'Gráficos', imagenes: 'Fotos' }
+const EFECTOS = { cortes: 'Cortes', zooms: 'Zooms', sonidos: 'Sonidos', transiciones: 'Transiciones', titulos: 'Títulos', graficos: 'Gráficos', imagenes: 'Fotos', musica: 'Música', texto_detras: 'Texto detrás de ti' }
+const mmss = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))
+const api = async (ruta, cuerpo, metodo) => {
+  const r = await fetch(ruta, cuerpo === undefined ? {} : { method: metodo ?? 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) })
+  const j = await r.json().catch(() => ({}))
+  if (!r.ok) throw new Error(j.error ?? `error ${r.status}`)
+  return j
+}
+
+let est = null
+let actual = null // id del trabajo en pantalla
+let fuente = null // EventSource
+
+// ── navegación ──
+$('#nav').onclick = (e) => {
+  const v = e.target.dataset.v
+  if (!v) return
+  document.querySelectorAll('#nav button').forEach((b) => b.classList.toggle('on', b === e.target))
+  document.querySelectorAll('section').forEach((s) => (s.hidden = s.id !== `v-${v}`))
+  if (v !== 'editar') cargarEstado()
+}
+
+// ── estado general ──
+async function cargarEstado() {
+  est = await api('/api/estado')
+  $('#estado-cola').textContent = est.enCola ? `${est.enCola} trabajo${est.enCola > 1 ? 's' : ''} en proceso` : 'Listo'
+  const sel = $('#sel-estilo')
+  const previo = sel.value
+  sel.innerHTML = `<option value="comparar">Comparar todos mis estilos (recomendado)</option><option value="activo">Estilo activo${est.estilos.find((e) => e.activo) ? `: ${esc(est.estilos.find((e) => e.activo).nombre)}` : ' (base)'}</option><option value="">Base (sin estilo)</option>` + est.estilos.map((e) => `<option value="${esc(e.id)}">${esc(e.nombre)}</option>`).join('')
+  sel.value = previo || 'comparar'
+  $('#estilos').innerHTML = est.estilos.map((e) => `<div class="est ${e.activo ? 'on' : ''}" data-id="${esc(e.id)}"><b>${esc(e.nombre)}${e.activo ? '<span class="pill">activo</span>' : ''}${e.modo ? '<span class="pill">incluido</span>' : ''}</b><small>${esc(e.descripcion ?? '')}</small><div class="fila" style="margin-top:8px"><button class="b s" data-a="act">Usar</button>${e.modo ? '' : '<button class="b s" data-a="ren">Renombrar</button><button class="b s" data-a="del">Borrar</button>'}</div></div>`).join('')
+  $('#pexels-estado').innerHTML = est.pexels ? '<span class="ok">Llave guardada.</span> Las fotos de stock salen de Pexels.' : 'Sin llave: las fotos salen de Wikimedia (calidad irregular). Con una llave gratuita de Pexels mejoran mucho.'
+  $('#n-musica').textContent = `(${est.musica.length})`
+  $('#l-musica').innerHTML = est.musica.map((m) => `<div><span>${esc(m)}</span></div>`).join('') || '<span class="sub">Aún no hay pistas: sin ellas no se pone música.</span>'
+  $('#n-imagenes').textContent = `(${est.imagenes.length})`
+  $('#l-imagenes').innerHTML = est.imagenes.map((m) => `<div><span>${esc(m.descripcion)}</span><span class="sub">${esc(m.archivo)}</span></div>`).join('') || '<span class="sub">Aún no hay fotos propias.</span>'
+  $('#l-resultados').innerHTML = est.resultados.map((r) => `<div><span>${esc(r.nombre)} <span class="sub">${r.mb} MB · ${new Date(r.fecha).toLocaleString('es')}</span></span><span><a class="b s" href="/api/resultados/${encodeURIComponent(r.nombre)}" target="_blank">Ver</a> <a class="b s" href="/api/resultados/${encodeURIComponent(r.nombre)}?d=1">Descargar</a></span></div>`).join('') || '<span class="sub">Todavía no has terminado ningún video.</span>'
+  $('#hist').innerHTML = est.trabajos.filter((t) => t.id !== actual).slice(0, 6).map((t) => `<button data-id="${t.id}">${esc(t.nombre)} · ${t.estado}</button>`).join('')
+}
+$('#hist').onclick = (e) => e.target.dataset.id && abrir(e.target.dataset.id)
+
+// ── subir ──
+const elegirEstilo = () => $('#sel-estilo').value
+function subir(file) {
+  if (!file) return
+  $('#nuevo').hidden = true
+  $('#trabajo').hidden = false
+  mostrarProg('Subiendo el video…', '')
+  const xhr = new XMLHttpRequest()
+  xhr.open('POST', `/api/trabajos?nombre=${encodeURIComponent(file.name)}&estilo=${encodeURIComponent(elegirEstilo())}`)
+  xhr.upload.onprogress = (e) => e.lengthComputable && ($('#log').textContent = `${Math.round((e.loaded / e.total) * 100)} % · ${(e.loaded / 1048576).toFixed(0)} de ${(e.total / 1048576).toFixed(0)} MB`)
+  xhr.onload = () => {
+    try {
+      const j = JSON.parse(xhr.responseText)
+      if (xhr.status !== 200) throw new Error(j.error)
+      abrir(j.id)
+    } catch (e) {
+      mostrarProg('No pude subir el video', e.message, true)
+    }
+  }
+  xhr.onerror = () => mostrarProg('No pude subir el video', 'Se cortó la conexión con el Estudio.', true)
+  xhr.send(file)
+}
+const drop = $('#drop')
+drop.onclick = () => $('#archivo').click()
+$('#archivo').onchange = (e) => subir(e.target.files[0])
+drop.ondragover = (e) => (e.preventDefault(), drop.classList.add('sobre'))
+drop.ondragleave = () => drop.classList.remove('sobre')
+drop.ondrop = (e) => (e.preventDefault(), drop.classList.remove('sobre'), subir(e.dataTransfer.files[0]))
+$('#b-enlace').onclick = async () => {
+  const url = $('#enlace').value.trim()
+  if (!url) return
+  try {
+    $('#nuevo').hidden = true
+    $('#trabajo').hidden = false
+    mostrarProg('Bajando el link…', '')
+    const j = await api('/api/trabajos/enlace', { url, estilo: elegirEstilo() })
+    abrir(j.id)
+  } catch (e) {
+    mostrarProg('No pude usar ese link', e.message, true)
+  }
+}
+
+function mostrarProg(titulo, texto, error = false) {
+  $('#c-prog').hidden = false
+  $('#c-plan').hidden = true
+  $('#c-final').hidden = true
+  $('#t-titulo').textContent = titulo
+  $('#barra').hidden = error
+  $('#log').textContent = texto
+  $('#log').className = 'log' + (error ? ' err' : '')
+  if (error) $('#log').insertAdjacentHTML('afterend', '')
+}
+
+// ── trabajo en pantalla ──
+async function abrir(id) {
+  if (actual !== id) $('#vgrid').innerHTML = ''
+  actual = id
+  $('#nuevo').hidden = true
+  $('#trabajo').hidden = false
+  fuente?.close()
+  fuente = new EventSource(`/api/trabajos/${id}/eventos`)
+  fuente.onmessage = () => refrescar()
+  await refrescar()
+}
+async function refrescar() {
+  if (!actual) return
+  let v
+  try {
+    v = await api(`/api/trabajos/${actual}`)
+  } catch (e) {
+    return nuevoTrabajo()
+  }
+  if (v.variantes && (v.estado === 'comparando' || v.estado === 'comparar')) {
+    $('#c-plan').hidden = true
+    $('#c-final').hidden = true
+    $('#c-comparar').hidden = false
+    $('#c-prog').hidden = v.estado === 'comparar'
+    if (v.estado === 'comparando') mostrarProg('Editando tu video con cada estilo…', v.mensajes.slice(-3).join('\n'))
+    $('#c-comparar').hidden = false
+    pintarComparar(v)
+    cargarEstado().catch(() => {})
+    return
+  }
+  $('#c-comparar').hidden = true
+  $('#b-volver').hidden = !v.variantes
+  const ETAPAS = { subiendo: 'Subiendo…', descargando: 'Bajando el video…', 'en-cola': 'En cola…', preparando: 'Interpretando tu video…', renderizando: 'Renderizando en calidad completa…' }
+  if (ETAPAS[v.estado]) {
+    mostrarProg(ETAPAS[v.estado], v.mensajes.slice(-4).join('\n'))
+  } else if (v.estado === 'error') {
+    mostrarProg('Algo falló', v.error ?? '', true)
+    $('#c-plan').hidden = !v.plan
+  } else if (v.estado === 'plan' && v.plan) {
+    $('#b-volver').hidden = !v.variantes
+    $('#c-prog').hidden = true
+    $('#c-final').hidden = true
+    $('#c-plan').hidden = false
+    pintarPlan(v)
+    if (v.error) $('#resp').innerHTML = `<span class="err">${esc(v.error)}</span>`
+  } else if (v.estado === 'listo') {
+    if (v.resultado) {
+      $('#c-prog').hidden = true
+      $('#c-plan').hidden = true
+      $('#c-final').hidden = false
+      $('#reproductor').src = `/api/trabajos/${actual}/video`
+      $('#descargar').href = `/api/trabajos/${actual}/descargar`
+      $('#peso').textContent = `${v.resultado.mb} MB · calidad completa`
+      $('#rev').textContent = v.revision?.length ? `🔎 Me revisé antes de entregar y corregí: ${v.revision.join('; ')}.` : ''
+    } else mostrarProg(v.mensajes.at(-1) ?? 'Listo', '')
+  }
+  cargarEstado().catch(() => {})
+}
+
+const ESTV = { pendiente: 'En espera…', dirigiendo: 'El editor está mirando el video y decidiendo la edición…', renderizando: 'Armando la vista previa…', error: 'No se pudo preparar este estilo' }
+function pintarComparar(v) {
+  const g = $('#vgrid')
+  $('#comp-sub').textContent = v.estado === 'comparar' ? '· elige la que más te guste (son vistas previas en baja resolución; la final sale en calidad completa)' : '· las versiones aparecen aquí a medida que están listas'
+  for (const x of v.variantes) {
+    let c = g.querySelector(`[data-i="${x.i}"]`)
+    if (!c) {
+      c = document.createElement('div')
+      c.className = 'vc'
+      c.dataset.i = x.i
+      c.innerHTML = `<b></b><div class="st"></div><div class="medio"></div><button class="b" hidden>Elegir este estilo</button>`
+      g.appendChild(c)
+    }
+    c.querySelector('b').textContent = x.nombre
+    const r = x.resumen
+    c.querySelector('.st').textContent = x.lista && r ? `${r.zooms} zooms · ${r.titulos} títulos · ${r.graficos} gráficos · ${r.imagenes} fotos · ${r.sonidos} sonidos · subtítulos ${r.subtitulos}\nLetra: ${r.letra} · animación «${r.animacion}»${r.letraTitulo && r.letraTitulo !== r.letra ? ` · títulos en ${r.letraTitulo}` : ''}` : (x.error ? `${ESTV.error}: ${x.error.slice(0, 100)}` : ESTV[x.estado] ?? '')
+    const medio = c.querySelector('.medio')
+    if (x.lista) {
+      if (!medio.querySelector('video')) medio.innerHTML = `<video controls playsinline preload="metadata" src="/api/trabajos/${v.id}/previa/${x.i}"></video>`
+    } else if (!medio.querySelector('.ph')) medio.innerHTML = `<div class="ph">${x.error ? 'Sin vista previa' : 'Preparando…'}</div>`
+    else if (!x.error) medio.querySelector('.ph').textContent = x.estado === 'renderizando' ? 'Armando la vista previa…' : 'Preparando…'
+    const b = c.querySelector('button')
+    b.hidden = !x.lista
+    b.onclick = async () => {
+      b.disabled = true
+      try {
+        pintarPlan(await api(`/api/trabajos/${v.id}/elegir`, { i: x.i }))
+        refrescar()
+      } catch (e) {
+        alert(e.message)
+        b.disabled = false
+      }
+    }
+  }
+}
+
+function pintarPlan(v) {
+  const p = v.plan
+  const e = p.entendido
+  $('#entendido').innerHTML = e?.resumen ? `<p>${esc(e.resumen)}</p>${e.tono ? `<p><span>Tono:</span> ${esc(e.tono)}</p>` : ''}${e.encuadre ? `<p><span>Encuadre:</span> ${esc(e.encuadre)}</p>` : ''}${e.estructura?.length ? `<p><span>Estructura:</span> ${e.estructura.map((s) => `${esc(s.rol)} (frases ${s.desde}-${s.hasta})`).join(' → ')}</p>` : ''}` : '<p class="sub">No pude mirar el video con detalle; el plan se basa solo en lo que dices.</p>'
+  $('#meta').textContent = `· ${mmss(p.duracion)} · ${p.resolucion}${p.hdr ? ' · HDR conservado' : ''} · estilo ${p.estilo}${p.cortes ? ` · recorté ${p.cortes.ahorro} s` : ''}`
+  $('#fin').textContent = mmss(p.duracion)
+  const cats = ['zooms', 'transiciones', 'titulos', 'graficos', 'imagenes', 'sfx']
+  $('#tl').innerHTML = cats.map((c) => `<div class="pista"><label>${NOM[c]}</label>${p.elementos.filter((x) => x.cat === c).map((x) => `<div class="blq" title="${mmss(x.t)} · ${esc(x.etiqueta)}" style="left:${(x.t / p.duracion) * 100}%;width:${Math.max(0.6, (x.dur / p.duracion) * 100)}%;background:${COL[c]}"></div>`).join('')}</div>`).join('')
+  $('#chips').innerHTML = Object.entries(EFECTOS).map(([k, n]) => `<span class="chip ${p.efectos[k] ? 'on' : ''}" data-k="${k}">${n}</span>`).join('')
+  $('#elementos').innerHTML = p.elementos.map((x) => `<tr><td class="t">${mmss(x.t)}</td><td><span class="dot" style="background:${COL[x.cat]}"></span>${x.miniatura ? `<img src="/api/trabajos/${v.id}/foto/${x.i}" alt="">` : ''}${esc(x.etiqueta)}</td><td class="x"><button title="Quitar" data-c="${x.cat}" data-i="${x.i}">✕</button></td></tr>`).join('') || '<tr><td class="sub">El editor no puso efectos: este video no los necesitaba.</td></tr>'
+}
+$('#chips').onclick = async (e) => {
+  const k = e.target.dataset.k
+  if (!k) return
+  const on = !e.target.classList.contains('on')
+  try {
+    pintarPlan(await api(`/api/trabajos/${actual}/efectos`, { [k]: on }))
+  } catch (x) {
+    $('#resp').innerHTML = `<span class="err">${esc(x.message)}</span>`
+  }
+}
+$('#elementos').onclick = async (e) => {
+  const b = e.target.closest('button')
+  if (!b) return
+  try {
+    pintarPlan(await api(`/api/trabajos/${actual}/eliminar`, { cat: b.dataset.c, i: Number(b.dataset.i) }))
+  } catch (x) {
+    $('#resp').innerHTML = `<span class="err">${esc(x.message)}</span>`
+  }
+}
+$('#b-ajustar').onclick = async () => {
+  const texto = $('#pedido').value.trim()
+  if (!texto) return
+  $('#b-ajustar').disabled = true
+  $('#resp').textContent = 'Aplicando…'
+  try {
+    const j = await api(`/api/trabajos/${actual}/ajustar`, { texto })
+    $('#resp').textContent = j.mensaje
+    $('#pedido').value = ''
+    pintarPlan(j)
+  } catch (x) {
+    $('#resp').innerHTML = `<span class="err">${esc(x.message)}</span>`
+  } finally {
+    $('#b-ajustar').disabled = false
+  }
+}
+$('#b-aprobar').onclick = async () => {
+  try {
+    await api(`/api/trabajos/${actual}/aprobar`, {})
+    refrescar()
+  } catch (x) {
+    $('#resp').innerHTML = `<span class="err">${esc(x.message)}</span>`
+  }
+}
+$('#b-volver').onclick = async () => {
+  try {
+    await api(`/api/trabajos/${actual}/volver`, {})
+    refrescar()
+  } catch (x) {
+    $('#resp').innerHTML = `<span class="err">${esc(x.message)}</span>`
+  }
+}
+$('#b-rehacer').onclick = async () => {
+  try {
+    await api(`/api/trabajos/${actual}/rehacer`, { estilo: elegirEstilo() })
+    refrescar()
+  } catch (x) {
+    $('#resp').innerHTML = `<span class="err">${esc(x.message)}</span>`
+  }
+}
+function nuevoTrabajo() {
+  $('#vgrid').innerHTML = ''
+  fuente?.close()
+  actual = null
+  $('#trabajo').hidden = true
+  $('#nuevo').hidden = false
+  cargarEstado()
+}
+$('#b-cancelar').onclick = async () => {
+  if (actual) await api(`/api/trabajos/${actual}/cancelar`, {}).catch(() => {})
+  nuevoTrabajo()
+}
+
+// ── estilos ──
+$('#estilos').onclick = async (e) => {
+  const b = e.target.closest('button')
+  const tarjeta = e.target.closest('.est')
+  if (!b || !tarjeta) return
+  const id = tarjeta.dataset.id
+  try {
+    if (b.dataset.a === 'act') est = await api('/api/estilos/activo', { id })
+    if (b.dataset.a === 'ren') {
+      const nombre = prompt('Nuevo nombre del estilo') // no se bloquea: si no hay diálogo, simplemente no cambia
+      if (nombre) est = await api('/api/estilos/renombrar', { id, nombre })
+    }
+    if (b.dataset.a === 'del' && b.dataset.confirmar) est = await api('/api/estilos/borrar', { id })
+    else if (b.dataset.a === 'del') {
+      b.dataset.confirmar = '1'
+      b.textContent = '¿Seguro? Toca otra vez'
+      return
+    }
+    cargarEstado()
+  } catch (x) {
+    alert(x.message)
+  }
+}
+$('#b-ref').onclick = async () => {
+  const url = $('#ref-url').value.trim()
+  if (!url) return
+  $('#ref-log').textContent = 'Descargando y estudiando la referencia (1-2 min)…'
+  try {
+    const j = await api('/api/estilos/aprender', { url, nombre: $('#ref-nombre').value.trim() })
+    const ev = new EventSource(`/api/trabajos/${j.id}/eventos`)
+    const mirar = async () => {
+      const v = await api(`/api/trabajos/${j.id}`)
+      $('#ref-log').textContent = v.mensajes.at(-1) ?? ''
+      $('#ref-log').className = 'log' + (v.estado === 'error' ? ' err' : '')
+      if (v.estado === 'listo' || v.estado === 'error') {
+        ev.close()
+        cargarEstado()
+      }
+    }
+    ev.onmessage = mirar
+  } catch (x) {
+    $('#ref-log').innerHTML = `<span class="err">${esc(x.message)}</span>`
+  }
+}
+
+// ── biblioteca ──
+$('#b-pexels').onclick = async () => {
+  try {
+    est = await api('/api/config', { pexels: $('#pexels').value.trim() })
+    $('#pexels').value = ''
+    $('#pexels-msg').innerHTML = '<span class="ok">Guardada en tu Mac (archivo .env).</span>'
+    cargarEstado()
+  } catch (x) {
+    $('#pexels-msg').innerHTML = `<span class="err">${esc(x.message)}</span>`
+  }
+}
+$('#f-musica').onchange = async (e) => {
+  for (const f of e.target.files) await fetch(`/api/musica?nombre=${encodeURIComponent(f.name)}`, { method: 'POST', body: f })
+  e.target.value = ''
+  cargarEstado()
+}
+$('#b-imagen').onclick = async () => {
+  const f = $('#f-imagen').files[0]
+  if (!f) return
+  await fetch(`/api/imagenes?nombre=${encodeURIComponent(f.name)}&descripcion=${encodeURIComponent($('#d-imagen').value)}`, { method: 'POST', body: f })
+  $('#f-imagen').value = ''
+  $('#d-imagen').value = ''
+  cargarEstado()
+}
+
+cargarEstado()
+setInterval(() => cargarEstado().catch(() => {}), 15000)
+</script>
+</body>
+</html>

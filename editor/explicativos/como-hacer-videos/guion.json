@@ -1,0 +1,88 @@
+{
+  "titulo": "Como hago estos videos con IA",
+  "diseno": "estudio",
+  "escenas": "estudio",
+  "marca": "@nicopuerta_30",
+  "usuario": "@nicopuerta_30",
+  "voz_propia": "../audios/como-hacer-videos.m4a",
+  "inicio": 0.2,
+  "pausaEscena": 0.3,
+  "cola": 1.4,
+  "lufs": -14,
+  "frases": [
+    {
+      "texto": "Todos estos *videos* los hice sin abrir un *editor*."
+    },
+    {
+      "texto": "Solo grabo mi *voz* en el celular, la dejo en una *carpeta* y se la paso a *Claude* *Code*."
+    },
+    {
+      "texto": "Él *transcribe* mi audio, corta los *silencios* y sabe en qué segundo digo cada palabra."
+    },
+    {
+      "texto": "Con eso programa las *animaciones*, los *subtítulos* y hasta los *sonidos*, todo sincronizado con mi voz."
+    },
+    {
+      "texto": "Y cada video sale con un *diseño* *distinto*: de una caja de regalo a un lienzo tipo *Figma*."
+    },
+    {
+      "texto": "Yo solo pongo la *idea* y el guion, y en pocos *minutos* tengo el video listo para subir a Instagram."
+    },
+    {
+      "texto": "Lo mejor: voy a subir esta herramienta a *GitHub*, *gratis* y abierta, para que la uses."
+    },
+    {
+      "texto": "Si quieres el *repositorio* de la herramienta, comenta la palabra *GitHub* y te lo comparto."
+    }
+  ],
+  "grupos": [
+    {
+      "ids": [
+        0
+      ],
+      "etiqueta": ""
+    },
+    {
+      "ids": [
+        1
+      ],
+      "etiqueta": ""
+    },
+    {
+      "ids": [
+        2
+      ],
+      "etiqueta": ""
+    },
+    {
+      "ids": [
+        3
+      ],
+      "etiqueta": ""
+    },
+    {
+      "ids": [
+        4
+      ],
+      "etiqueta": ""
+    },
+    {
+      "ids": [
+        5
+      ],
+      "etiqueta": ""
+    },
+    {
+      "ids": [
+        6
+      ],
+      "etiqueta": ""
+    },
+    {
+      "ids": [
+        7
+      ],
+      "etiqueta": ""
+    }
+  ]
+}

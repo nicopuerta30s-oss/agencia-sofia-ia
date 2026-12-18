@@ -1,0 +1,33 @@
+CÓMO ANALIZO A MI COMPETENCIA CON IA (@nicopuerta_30)
+Idea: método real, en cinco pasos, que usaste para analizar 59 cuentas de tu nicho con Claude. Valor concreto y un dato propio.
+Duración total: unos 44 segundos (cámara unos 6 s + voz unos 38 s).
+
+PARTE 1: ENTRADA A CÁMARA (tu cara, unos 6 s). Texto en pantalla: "59 cuentas en una tarde."
+  Analicé 59 cuentas de mi competencia en una tarde, con inteligencia artificial.
+  Te enseño cómo.
+
+PARTE 2: TU VOZ (un solo audio, por ejemplo analisis.m4a; yo hago el resto del video)
+  Primero, elige tus cuentas: grandes y pequeñas de tu nicho.
+  Segundo, deja que Claude lea los datos públicos de cada Reel: vistas, comentarios y seguidores.
+  Tercero, no mires solo las vistas: divide las vistas entre los seguidores y verás quién rinde de verdad.
+  Cuarto, busca patrones: el formato, el gancho y la llamada a la acción.
+  En mi análisis, los videos con "comenta tal palabra" tuvieron unas quince veces más comentarios.
+  Quinto, vuelve los patrones reglas, pruébalas y mide.
+  Comenta ANÁLISIS y te mando el método paso a paso.
+
+ESCENAS (lo que yo animo con tu voz)
+  Elegir cuentas   cuadrícula de cuentas de distintos tamaños que se seleccionan.
+  Leer datos       Claude recorriendo cada Reel y llenando una tabla (vistas, comentarios, seguidores).
+  Rendimiento      vistas ÷ seguidores: la barra de la cuenta pequeña supera a la grande.
+  Patrones         etiquetas de formato, gancho y llamada a la acción que se agrupan.
+  El dato          dos columnas de comentarios (con y sin "comenta X") y la diferencia en grande.
+  Reglas           una lista de reglas que se prueba y se mide.
+  Cierre           "Comenta ANÁLISIS".
+
+PARA VERIFICAR ANTES DE PUBLICAR
+  - "Unas quince veces más comentarios" sale de tu análisis: en los 3 Reels con mejor rendimiento de cada cuenta, la mediana fue de 693 comentarios con la llamada contra 47 sin ella. Es una muestra de 59 cuentas y muestra relación, no prueba que la llamada sea la causa. Dilo así en el video o en el texto.
+  - "En una tarde" debe ser cierto: ajústalo a lo que realmente tardaste.
+  - Leer muchas páginas seguidas puede activar los límites de Instagram. Solo se usan datos públicos y conviene hacerlo con calma; no lo recomiendes como automatización masiva.
+
+TEXTO PARA LA PUBLICACIÓN
+  Analicé 59 cuentas de mi competencia con IA. Cinco pasos: elegir cuentas, leer los datos, ver el rendimiento por seguidor, buscar patrones y convertirlos en reglas. Comenta ANÁLISIS y te mando el método.

@@ -1,0 +1,20 @@
+VIDEO: ASÍ CREO ESTOS VIDEOS CON IA (anuncio de la herramienta en GitHub)
+Lee cada línea como una frase y haz una pausa corta entre una y otra.
+Una sola toma, sin repetir; si te equivocas, para un segundo y sigue desde esa frase.
+Tono cercano, como contándole a un amigo. Dura unos 45 segundos.
+
+1. Todos estos videos los hice sin abrir un editor.
+
+2. Solo grabo mi voz en el celular, la dejo en una carpeta y se la paso a Claude Code.
+
+3. Él transcribe mi audio, corta los silencios y sabe en qué segundo digo cada palabra.
+
+4. Con eso programa las animaciones, los subtítulos y hasta los sonidos, todo sincronizado con mi voz.
+
+5. Y cada video sale con un diseño distinto: de una caja de regalo a un lienzo tipo Figma.
+
+6. Yo solo pongo la idea y el guion, y en pocos minutos tengo el video listo para subir a Instagram.
+
+7. Lo mejor: voy a subir toda esta herramienta a GitHub, gratis y abierta, para que la uses.
+
+8. Si quieres el repositorio de la herramienta, comenta la palabra GitHub y te lo comparto.

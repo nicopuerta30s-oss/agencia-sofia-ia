@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tablero de videos · @nicopuerta_30</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--tx:#e8eaf0;--mut:#8b93a5;--ac:#f5c542;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,system-ui,sans-serif;padding:24px 16px}
+h1{margin:0 0 4px;font-size:22px}p.s{color:var(--mut);margin:0 0 18px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.bar button{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:6px 12px;border-radius:8px;cursor:pointer}
+.bar button.on{border-color:var(--ac);color:var(--ac)}.prog{margin-left:auto;color:var(--mut)}
+.flujo{display:flex;gap:0;overflow-x:auto;padding-bottom:12px}
+.sem{min-width:260px;flex:1;padding:0 10px;position:relative}
+.sem+.sem:before{content:"➜";position:absolute;left:-8px;top:10px;color:var(--ac);font-size:18px}
+.sem h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin:0 0 10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:10px;cursor:pointer}
+.c:hover{border-color:var(--ac)}.c b{display:block;margin:4px 0}.t{font-size:11px;color:var(--mut)}
+.est{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);margin-top:6px}
+.est.hecho{border-color:var(--ok);color:var(--ok)}.vid{font-size:11px;color:var(--ok);margin-left:6px}
+h2.g{margin:26px 0 10px;font-size:16px}.rej{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.rej video{width:100%;border-radius:8px;background:#000;aspect-ratio:9/16;object-fit:cover}.rej a{color:var(--ac);font-size:12px}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:14px;max-width:760px;width:calc(100% - 24px);padding:20px}
+dialog::backdrop{background:#000a}.cols{display:flex;gap:18px;flex-wrap:wrap}.cols>div{flex:1;min-width:220px}
+dialog video{width:100%;max-height:60vh;border-radius:8px;background:#000}.vacio{border:1px dashed var(--line);border-radius:8px;padding:30px 12px;text-align:center;color:var(--mut)}
+.btn{display:inline-block;background:var(--ac);color:#111;border:0;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;cursor:pointer;margin-top:8px}
+select{background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:6px;padding:5px}
+label{color:var(--mut);font-size:12px;display:block;margin:10px 0 3px}
+</style></head><body>
+<h1>Tablero de videos</h1><p class="s">@nicopuerta_30 · plan de 4 semanas, 7 videos por semana. Toca un video para ver el guion, el resultado y descargarlo.</p>
+<div class="bar" id="filtros"></div><div class="flujo" id="flujo"></div>
+<h2 class="g" id="hh"></h2><div class="rej" id="hechos"></div>
+<h2 class="g">Otras ideas del banco</h2><div class="flujo" style="flex-wrap:wrap" id="otras"></div>
+<dialog id="dlg"></dialog>
+<script>
+/*DATOS*/
+const ESTADOS=['Por grabar','Grabado','Editado','Publicado'];
+let st={},filtro='Todos';try{st=JSON.parse(localStorage.tablero||'{}')}catch(e){}
+const guardar=()=>{try{localStorage.tablero=JSON.stringify(st)}catch(e){}};
+const e=n=>st[n]||'Por grabar';
+const card=i=>`<div class="c" data-n="${i.n}"><span class="t">${i.n} · ${i.tipo}${i.ia?' · ★ IA':''}</span><b>${i.titulo}</b><span class="est ${e(i.n)=='Publicado'?'hecho':''}">${e(i.n)}</span>${i.video?'<span class="vid">● video</span>':''}</div>`;
+function pinta(){
+  const ok=i=>filtro=='Todos'||e(i.n)==filtro;
+  flujo.innerHTML=DATOS.semanas.map(s=>`<div class="sem"><h2>Semana ${s.n}</h2>${s.ideas.map(n=>DATOS.ideas[n]).filter(i=>i&&ok(i)).map(card).join('')}</div>`).join('');
+  otras.innerHTML=DATOS.otras.map(n=>DATOS.ideas[n]).filter(ok).map(i=>`<div style="width:240px;margin-right:10px">${card(i)}</div>`).join('');
+  const tot=DATOS.semanas.flatMap(s=>s.ideas),pub=tot.filter(n=>e(n)=='Publicado').length;
+  document.querySelector('.prog')&&(document.querySelector('.prog').textContent=`Publicados ${pub}/${tot.length}`);
+  document.querySelectorAll('.c').forEach(c=>c.onclick=()=>abre(+c.dataset.n));
+}
+filtros.innerHTML=['Todos',...ESTADOS].map(f=>`<button data-f="${f}" class="${f==filtro?'on':''}">${f}</button>`).join('')+'<span class="prog"></span>';
+filtros.onclick=ev=>{const f=ev.target.dataset.f;if(!f)return;filtro=f;filtros.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==f));pinta()};
+function abre(n){const i=DATOS.ideas[n];
+  dlg.innerHTML=`<div class="cols"><div><span class="t">${i.n} · ${i.tipo}</span><h3 style="margin:4px 0 10px">${i.titulo}</h3>
+  <label>Titular (primeros 3 s, con tu cara)</label>${i.titular}<label>Qué mostrar</label>${i.mostrar}<label>Cierre</label>${i.cta}
+  <label>Estado</label><select id="se">${ESTADOS.map(x=>`<option ${x==e(n)?'selected':''}>${x}</option>`).join('')}</select></div>
+  <div>${i.video?`<video controls src="${i.video}"></video><a class="btn" href="${i.video}" download>Descargar video</a>`:`<div class="vacio">Aún no hay video.<br>Guarda el archivo como <b>videos/${String(n).padStart(2,'0')}-nombre.mp4</b> y vuelve a generar el tablero.</div>`}</div></div>
+  <p style="text-align:right;margin:14px 0 0"><button class="btn" id="cx" style="background:var(--line);color:var(--tx)">Cerrar</button></p>`;
+  se.onchange=()=>{st[n]=se.value;guardar();pinta()};cx.onclick=()=>{dlg.close();pinta()};dlg.showModal()}
+hh.textContent=`Videos ya hechos (${DATOS.hechos.length})`;
+hechos.innerHTML=DATOS.hechos.map(h=>`<div><video controls preload="metadata" src="${h.archivo}#t=0.5"></video><div>${h.nombre}</div><a href="${h.archivo}" download>Descargar</a></div>`).join('')||'<span class="t">Pon archivos en tablero/hechos/</span>';
+pinta();
+</script></body></html>

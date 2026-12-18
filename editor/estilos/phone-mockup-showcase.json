@@ -1,0 +1,46 @@
+{
+  "nombre": "Phone Mockup Showcase",
+  "descripcion": "Video vertical de un presentador hablando a cámara, con una demostración tipo catálogo: un móvil flotante arriba que muestra efectos de edición, listas numeradas en paneles oscuros y acentos en verde lima sobre un fondo desenfocado.",
+  "receta": {
+    "subtitulos": {
+      "activos": true,
+      "palabras_por_bloque": 2,
+      "estilo": {
+        "peso": "bold",
+        "minusculas": true,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "tamano": 0.05,
+        "posicion_y": 0.85,
+        "tamano_titulo": 0.1,
+        "posicion_titulo": 0.42,
+        "sombra": 120
+      }
+    },
+    "efectos": {
+      "zooms": false,
+      "sonidos": false,
+      "transiciones": false,
+      "titulos": true
+    }
+  },
+  "ritmo": {
+    "zooms": "ninguno",
+    "fuerza_zoom": 1.05,
+    "sonidos": "ninguno",
+    "transiciones": "ninguna"
+  },
+  "guia": "Mantén un plano continuo del presentador sin cortes ni zooms; el dinamismo viene de los gráficos superpuestos, no de la cámara.\nColoca arriba, en el tercio superior, un mockup de móvil con una versión pequeña del video y una lista numerada a cada lado en paneles oscuros redondeados. Resalta el elemento activo en verde lima (#C8FF00 aprox.) y cambia de efecto cada pocos segundos.\nUsa subtítulos cortos de 1 a 2 palabras en minúsculas, tipografía sans bold geométrica blanca, dentro del móvil o en la parte inferior. Sin fondo, solo una ligera sombra.\nUsa un título grande en blanco bold sobre una caja negra semitransparente de esquinas redondeadas, en la zona central. Hazlo aparecer solo al inicio.\nCierra con elementos gráficos limpios en verde lima, como botones tipo píldora y una barra de entrada con una flecha. Mantén un tono tecnológico, sobrio y didáctico, sin emojis ni efectos de sonido.",
+  "medidas": {
+    "duracion_analizada_s": 18,
+    "formato": "540x960",
+    "cortes_por_minuto": 0,
+    "cortes": 0
+  },
+  "fuente": "https://www.instagram.com/reel/DekgBUQPy4X/?psln=Z2o1dWJ1b2EyeHRi",
+  "id": "phone-mockup-showcase",
+  "creado": "2026-10-26T19:36:37.801Z"
+}

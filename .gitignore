@@ -1,0 +1,16 @@
+.DS_Store
+node_modules/
+editor/models/
+editor/tts-venv/
+editor/work/
+editor/salidas/
+editor/explicativos/*/build/
+editor/explicativos/audios/
+**/build/
+*.mp4
+*.mov
+*.m4a
+*.wav
+*.mp3
+.env
+.env.*

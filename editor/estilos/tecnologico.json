@@ -1,0 +1,48 @@
+{
+  "modo": "tecnologico",
+  "nombre": "Tecnológico",
+  "descripcion": "Aire de producto y tecnología: Space Grotesk, subtítulos que se escriben letra a letra, gráficos de cifras y barras.",
+  "receta": {
+    "subtitulos": {
+      "activos": true,
+      "palabras_por_bloque": 3,
+      "estilo": {
+        "peso": "medium",
+        "minusculas": true,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "tamano": 0.062,
+        "posicion_y": 0.68,
+        "tamano_titulo": 0.115,
+        "posicion_titulo": 0.3,
+        "sombra": 200,
+        "fuente": "grotesk",
+        "fuente_titulo": "grotesk",
+        "animacion": "maquina",
+        "animacion_titulo": "desliza"
+      }
+    },
+    "efectos": {
+      "zooms": true,
+      "sonidos": true,
+      "transiciones": true,
+      "titulos": true,
+      "graficos": true,
+      "cortes": true,
+      "musica": false
+    }
+  },
+  "ritmo": {
+    "zooms": "medios",
+    "fuerza_zoom": 1.09,
+    "sonidos": "medios",
+    "transiciones": "pocas"
+  },
+  "guia": "Preciso y limpio, estilo presentación de producto. Usa cifras, barras y listas cuando el contenido tenga datos; sonidos click/tick/swipe; zooms medidos; transiciones solo en cambios de tema.",
+  "fuente": "incluido",
+  "id": "tecnologico",
+  "creado": "2026-10-28T14:35:32.507Z"
+}

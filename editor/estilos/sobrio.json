@@ -1,0 +1,49 @@
+{
+  "nombre": "Sobrio",
+  "descripcion": "Limpio y elegante: subtítulos finos en minúsculas, zooms suaves muy espaciados, casi sin sonido.",
+  "receta": {
+    "subtitulos": {
+      "activos": true,
+      "palabras_por_bloque": 3,
+      "estilo": {
+        "peso": "regular",
+        "minusculas": true,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "tamano": 0.064,
+        "posicion_y": 0.68,
+        "tamano_titulo": 0.12,
+        "posicion_titulo": 0.3,
+        "sombra": 200,
+        "fuente": "helvetica",
+        "fuente_titulo": "helvetica",
+        "animacion": "suave",
+        "animacion_titulo": "mascara",
+        "tipografia_fija": true
+      }
+    },
+    "efectos": {
+      "zooms": true,
+      "sonidos": true,
+      "transiciones": false,
+      "titulos": true,
+      "graficos": true,
+      "cortes": true,
+      "musica": false
+    }
+  },
+  "ritmo": {
+    "zooms": "pocos",
+    "fuerza_zoom": 1.08,
+    "sonidos": "pocos",
+    "transiciones": "ninguna"
+  },
+  "guia": "Sobrio y con intención. Zooms suaves solo en las ideas centrales, pocos sonidos discretos, sin transiciones. Títulos de una palabra solo si aportan. Gráficos (cifra, palabra clave) muy pocos y solo cuando el contenido los pide.",
+  "fuente": "incluido",
+  "id": "sobrio",
+  "creado": "2026-10-26T20:01:29.830Z",
+  "modo": "sobrio"
+}

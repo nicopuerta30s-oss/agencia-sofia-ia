@@ -1,0 +1,46 @@
+{
+  "nombre": "Minimal Helvetica",
+  "descripcion": "Subtítulos finos en Helvetica blanca, minúsculas, centrados a media altura sobre un vlog oscuro y de tonos cálidos. Sin títulos ni gráficos añadidos, y con muy pocos cortes.",
+  "receta": {
+    "subtitulos": {
+      "activos": true,
+      "palabras_por_bloque": 3,
+      "estilo": {
+        "peso": "regular",
+        "minusculas": true,
+        "color": [
+          255,
+          255,
+          255
+        ],
+        "tamano": 0.06,
+        "posicion_y": 0.5,
+        "tamano_titulo": 0.1,
+        "posicion_titulo": 0.4,
+        "sombra": 0
+      }
+    },
+    "efectos": {
+      "zooms": false,
+      "sonidos": false,
+      "transiciones": false,
+      "titulos": false
+    }
+  },
+  "ritmo": {
+    "zooms": "ninguno",
+    "fuerza_zoom": 1.05,
+    "sonidos": "ninguno",
+    "transiciones": "ninguna"
+  },
+  "guia": "Escribe los subtítulos en blanco, Helvetica fina (regular), en minúsculas y sin sombra ni contorno. Colócalos en el centro del encuadre, a un 50% de la altura, con 1 a 5 palabras por bloque. Cada bloque aparece y desaparece en seco, sin animación de pop, rebote ni resaltado de palabras. No pongas títulos, stickers, emojis, zooms ni efectos de sonido. Deja el plano casi sin cortar, con 2 o 3 cortes por minuto como máximo y sin transiciones. Mantén un tono sobrio y natural de vlog, de modo que el texto acompañe al vídeo sin llamar la atención.",
+  "medidas": {
+    "duracion_analizada_s": 38,
+    "formato": "1916x1078",
+    "cortes_por_minuto": 3.1,
+    "cortes": 2
+  },
+  "fuente": "https://www.instagram.com/reel/DevYiv1OYq4/?dlrf=NHRhNW1zZ2NqcGkx",
+  "id": "minimal-helvetica",
+  "creado": "2026-10-26T19:38:41.091Z"
+}

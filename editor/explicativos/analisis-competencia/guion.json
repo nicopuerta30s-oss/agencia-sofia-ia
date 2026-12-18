@@ -1,0 +1,100 @@
+{
+  "titulo": "Como analizo mi competencia con IA",
+  "diseno": "hoja",
+  "escenas": "hoja",
+  "marca": "@NICOPUERTA_30",
+  "usuario": "",
+  "voz_propia": "../audios/analisis.m4a",
+  "voz_natural": true,
+  "inicio": 0.2,
+  "cola": 1.4,
+  "lufs": -16,
+  "frases": [
+    {
+      "texto": "Primero, elige tus *cuentas*: grandes y pequeñas de tu *nicho*."
+    },
+    {
+      "texto": "Segundo, deja que *Claude* lea los datos *públicos* de cada Reel: *vistas*, *comentarios* y *seguidores*."
+    },
+    {
+      "texto": "Tercero, no mires solo las *vistas*: divide las vistas entre los *seguidores* y verás quién *rinde* de verdad."
+    },
+    {
+      "texto": "Cuarto, busca *patrones*: el *formato*, el *gancho* y la *llamada* a la acción."
+    },
+    {
+      "texto": "En mi análisis, los videos con *«comenta tal palabra»* tuvieron unas *quince veces* más comentarios."
+    },
+    {
+      "texto": "Quinto, vuelve los patrones *reglas*, *pruébalas* y *mide*."
+    },
+    {
+      "texto": "Comenta *ANÁLISIS* y te mando el *método* paso a paso."
+    }
+  ],
+  "grupos": [
+    {
+      "ids": [
+        0
+      ],
+      "etiqueta": "",
+      "escena": {
+        "tipo": "cuentas"
+      }
+    },
+    {
+      "ids": [
+        1
+      ],
+      "etiqueta": "",
+      "escena": {
+        "tipo": "leer"
+      }
+    },
+    {
+      "ids": [
+        2
+      ],
+      "etiqueta": "",
+      "escena": {
+        "tipo": "rendimiento"
+      }
+    },
+    {
+      "ids": [
+        3
+      ],
+      "etiqueta": "",
+      "escena": {
+        "tipo": "patrones"
+      }
+    },
+    {
+      "ids": [
+        4
+      ],
+      "etiqueta": "",
+      "escena": {
+        "tipo": "dato"
+      }
+    },
+    {
+      "ids": [
+        5
+      ],
+      "etiqueta": "",
+      "escena": {
+        "tipo": "reglas"
+      }
+    },
+    {
+      "ids": [
+        6
+      ],
+      "etiqueta": "",
+      "escena": {
+        "tipo": "cta"
+      }
+    }
+  ]
+}
