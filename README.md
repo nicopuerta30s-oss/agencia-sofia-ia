@@ -20,4 +20,9 @@ Abre Terminal → `cd ~/agencia && claude` y pide en español:
 - "Aprende esto: no me gustan los guiones con emojis"
 - "Tengo un cliente nuevo"
 
+## Retomar donde quedaste
+- `claude --continue` abre la última conversación tal como la dejaste.
+- `claude --resume` muestra la lista de conversaciones anteriores para elegir una.
+- Aunque abras un chat nuevo, Claude lee `bitacora.md` y sabe en qué iban.
+
 Los videos terminados quedan en `entregas/`. Todo lo que la herramienta aprende queda en `conocimiento/`.

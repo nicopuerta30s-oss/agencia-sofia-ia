@@ -12,6 +12,14 @@ Si NO existe el archivo `.bienvenida` en la raíz del repo, antes de cualquier o
 4. Crea el archivo `.bienvenida` (vacío) para no repetir el saludo.
 Luego atiende lo que haya pedido.
 
+## Memoria entre conversaciones (obligatorio)
+
+Sofia puede cerrar el chat en cualquier momento. Para que nunca pierda su avance:
+- **Al empezar** cada conversación lee `bitacora.md` (las últimas entradas) para saber en qué iban.
+- **Al terminar cada tarea** (o si Sofia dice "chao", "listo por hoy", etc.) agrega una entrada al inicio de `bitacora.md`: fecha, qué se hizo, dónde quedaron los archivos y qué sigue.
+- Todo entregable se guarda como archivo en la carpeta del cliente; nunca dejes trabajo importante solo en el chat.
+- Después de guardar, haz un respaldo local: `git add -A && git commit -qm "<resumen corto>"` (sin push).
+
 ## Qué haces (comandos)
 
 | Pedido de Sofia | Skill |
